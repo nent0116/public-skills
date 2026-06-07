@@ -40,9 +40,9 @@ function rich(text) {
   return { rich_text: value ? [{ text: { content: value.slice(0, 2000) } }] : [] };
 }
 
-function properties(record) {
+function properties(record, titlePropertyName = "Name") {
   return {
-    "Name": { title: [{ text: { content: record.title } }] },
+    [titlePropertyName]: { title: [{ text: { content: record.title } }] },
     "Knowledge ID": rich(record.id),
     "Domain": { select: { name: record.domain } },
     "Category": { select: { name: record.category } },
@@ -87,6 +87,13 @@ async function notionRequest(pathname, options = {}) {
   return body;
 }
 
+async function getTitlePropertyName(databaseId) {
+  const body = await notionRequest(`/databases/${databaseId}`, { method: "GET" });
+  const entry = Object.entries(body.properties ?? {}).find(([, property]) => property.type === "title");
+  if (!entry) throw new Error("The Notion database has no title property.");
+  return entry[0];
+}
+
 async function findPage(databaseId, record) {
   const body = await notionRequest(`/databases/${databaseId}/query`, {
     method: "POST",
@@ -101,21 +108,21 @@ async function findPage(databaseId, record) {
   return body.results?.[0]?.id ?? null;
 }
 
-async function createPage(databaseId, record) {
+async function createPage(databaseId, record, titlePropertyName) {
   const body = await notionRequest("/pages", {
     method: "POST",
     body: JSON.stringify({
       parent: { database_id: databaseId },
-      properties: properties(record),
+      properties: properties(record, titlePropertyName),
     }),
   });
   return body.id;
 }
 
-async function updatePage(pageId, record) {
+async function updatePage(pageId, record, titlePropertyName) {
   await notionRequest(`/pages/${pageId}`, {
     method: "PATCH",
-    body: JSON.stringify({ properties: properties(record) }),
+    body: JSON.stringify({ properties: properties(record, titlePropertyName) }),
   });
 }
 
@@ -129,6 +136,7 @@ const records = readDb();
 const pageMap = readMap();
 let creates = 0;
 let updates = 0;
+const titlePropertyName = args.dryRun ? "Name" : await getTitlePropertyName(databaseId);
 
 for (const record of records) {
   if (args.dryRun) {
@@ -139,11 +147,11 @@ for (const record of records) {
   let pageId = pageMap[record.id];
   if (!pageId) pageId = await findPage(databaseId, record);
   if (pageId) {
-    await updatePage(pageId, record);
+    await updatePage(pageId, record, titlePropertyName);
     pageMap[record.id] = pageId;
     updates += 1;
   } else {
-    pageMap[record.id] = await createPage(databaseId, record);
+    pageMap[record.id] = await createPage(databaseId, record, titlePropertyName);
     creates += 1;
   }
 }

@@ -110,7 +110,6 @@ Notionで `Knowledge Vault` というデータベースを作成します。
 最低限、以下のプロパティ名は完全一致させてください。
 
 ```text
-Name
 Knowledge ID
 Domain
 Category
@@ -127,6 +126,8 @@ Recommended Action
 Caveats
 Updated At
 ```
+
+タイトルプロパティは `Name`、`名前` などNotion側の既定名のままで構いません。同期スクリプトがtitle型のプロパティを自動検出します。
 
 `Knowledge ID` は同期時の一意キーです。  
 `Knowledge ID` は数値ではなくテキストプロパティにしてください。IDは `pmax-btob-001` や `meta-creative-001` のような安定した文字列として管理します。
