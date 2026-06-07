@@ -1,0 +1,7 @@
+interface:
+  display_name: "Grok X Search"
+  short_description: "Research X posts with Grok API x_search"
+  default_prompt: "Use $grok-x-search to research X posts with Grok API and summarize cited results."
+
+policy:
+  allow_implicit_invocation: true
