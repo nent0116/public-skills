@@ -1,6 +1,6 @@
 # Public Skills
 
-Codexで再利用する公開Skill集です。
+Codex / Claude Code / Claudeデスクトップアプリで再利用する公開Skill集です。
 
 ## Skill一覧
 
@@ -12,9 +12,9 @@ Codexで再利用する公開Skill集です。
 
 ## インストール
 
-使いたいSkillのフォルダを、Codexのskillsフォルダへコピーしてください。
+Codex と Claude Code では、使いたいSkillのフォルダをskillsフォルダへコピーしてください。
 
-例:
+Codexの場合:
 
 ```text
 ~/.codex/skills/grok-x-search
@@ -22,7 +22,21 @@ Codexで再利用する公開Skill集です。
 ~/.codex/skills/knowledge-capture
 ```
 
-コピー後、Codexを再起動するとSkillが検出されます。
+Claude Codeの場合:
+
+```text
+~/.claude/skills/grok-x-search
+~/.claude/skills/knowledge-vault
+~/.claude/skills/knowledge-capture
+```
+
+コピー後、利用中のCodex / Claude Codeを再起動するとSkillが検出されます。
+
+Claude Codeでは、Skillの `description` に基づいて自動的に読み込まれるほか、必要に応じて `/grok-x-search` のようにSkill名で明示できます。
+
+ClaudeデスクトップアプリまたはClaude.aiで使う場合は、SkillフォルダをZIP化してClaudeの `Customize > Skills` からアップロードします。Claude Codeのようにローカルの `~/.claude/skills` へ置く方式ではなく、Claude本体のCustom Skillsとして登録する方式です。
+
+Claude側でCode execution and file creationが有効になっている必要があります。アップロード後は、Skillをオンにしてから通常のチャットで「grok-x-searchを使って調査して」のように依頼します。
 
 ## 使い方のイメージ
 
@@ -109,3 +123,9 @@ BtoB、EC、D2C、リード獲得などは分類階層にはせず、`audience`�
 - [grok-x-search/README.md](grok-x-search/README.md)
 - [knowledge-vault/README.md](knowledge-vault/README.md)
 - [knowledge-capture/README.md](knowledge-capture/README.md)
+
+## 参考
+
+- Claude Skills: <https://support.claude.com/en/articles/12512180-use-skills-in-claude>
+- Claude Skills overview: <https://claude.com/docs/skills/overview>
+- Claude Code Skills: <https://docs.claude.com/en/docs/claude-code/skills>

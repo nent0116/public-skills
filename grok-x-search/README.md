@@ -20,6 +20,36 @@ Codex で次のように依頼します。
 $grok-x-search を使って、直近1週間の「OpenAI Codex」に関するX上の反応をまとめて
 ```
 
+## Claude Codeで使う場合
+
+`grok-x-search` フォルダごと、Claude Codeのskillsフォルダへコピーしてください。
+
+```text
+~/.claude/skills/grok-x-search
+```
+
+コピー後、Claude Codeを再起動するとSkillが検出されます。
+
+Claude Codeでは `description` に基づいて自動的に読み込まれます。明示して使う場合は、次のように依頼します。
+
+```text
+/grok-x-search 直近1週間の「OpenAI Codex」に関するX上の反応をまとめて
+```
+
+環境変数 `XAI_API_KEY` は、Claude Codeを起動するシェルから見えるように設定してください。
+
+## Claudeデスクトップアプリ / Claude.aiで使う場合
+
+ClaudeデスクトップアプリまたはClaude.aiでも、同じSkillフォルダ構成をCustom Skillsとして使えます。
+
+利用する場合は、`grok-x-search` フォルダをZIP化し、Claudeの `Customize > Skills` からアップロードしてください。Code execution and file creationを有効にし、アップロード後にSkillをオンにします。
+
+```text
+grok-x-search.zip
+```
+
+Claudeデスクトップアプリ/Claude.aiでは、Claude Codeのようにローカルの `~/.claude/skills` へ配置する方式ではありません。また、ローカルOSの環境変数 `XAI_API_KEY` がそのまま見えるとは限りません。APIキーをZIPやREADMEに含めず、Claude側で利用できる安全なsecret設定がない場合は、API実行を伴う調査はCodexまたはClaude Codeで使うのが安全です。
+
 ```text
 Xで「新製品A」の評判を調べて。肯定・否定・中立に分けて、代表的な投稿URLも付けて
 ```

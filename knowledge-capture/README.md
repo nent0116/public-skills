@@ -18,15 +18,21 @@
 
 ## インストール
 
-`knowledge-capture` フォルダごと、Codexのskillsフォルダへコピーしてください。
+`knowledge-capture` フォルダごと、利用するエージェントのskillsフォルダへコピーしてください。
 
-例:
+Codexの場合:
 
 ```text
 ~/.codex/skills/knowledge-capture
 ```
 
-コピー後、Codexを再起動するとSkillが検出されます。
+Claude Codeの場合:
+
+```text
+~/.claude/skills/knowledge-capture
+```
+
+コピー後、利用中のCodex / Claude Codeを再起動するとSkillが検出されます。
 
 ## 使い方
 
@@ -37,6 +43,31 @@ $knowledge-capture を使って、このMeta広告ノウハウをDBに追加し�
 $knowledge-capture を使って、knowledge DBを検証して
 $knowledge-capture を使って、knowledge DBをNotionに同期して
 ```
+
+## Claude Codeで使う場合
+
+Claude Codeでは `description` に基づいて自動的に読み込まれます。明示して使う場合は、次のように依頼します。
+
+```text
+/knowledge-capture このMeta広告ノウハウをDBに追加してNotionへ同期して
+/knowledge-capture knowledge DBを検証して
+```
+
+Notion同期を使う場合は、Claude Codeを起動するシェルから `NOTION_TOKEN` と `NOTION_DATABASE_ID` が見えるように設定してください。
+
+## Claudeデスクトップアプリ / Claude.aiで使う場合
+
+ClaudeデスクトップアプリまたはClaude.aiでも、同じSkillフォルダ構成をCustom Skillsとして使えます。
+
+利用する場合は、`knowledge-capture` フォルダをZIP化し、Claudeの `Customize > Skills` からアップロードしてください。Code execution and file creationを有効にし、アップロード後にSkillをオンにします。
+
+```text
+knowledge-capture.zip
+```
+
+Claudeデスクトップアプリ/Claude.aiでは、Claude Codeのようにローカルの `~/.claude/skills` へ配置する方式ではありません。また、ローカルOSの環境変数 `NOTION_TOKEN` と `NOTION_DATABASE_ID` がそのまま見えるとは限りません。NotionトークンをZIP、README、チャットログに含めないでください。
+
+Notion API同期まで自動実行したい場合は、CodexまたはClaude CodeでこのSkillを使う運用を推奨します。Claudeデスクトップアプリ/Claude.aiでは、ノウハウの構造化、分類、同期前レビュー、Notion連携が有効な環境での登録支援に使うのが安全です。
 
 ## レコード追加
 

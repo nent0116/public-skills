@@ -13,15 +13,21 @@
 
 ## インストール
 
-`knowledge-vault` フォルダごと、Codexのskillsフォルダへコピーしてください。
+`knowledge-vault` フォルダごと、利用するエージェントのskillsフォルダへコピーしてください。
 
-例:
+Codexの場合:
 
 ```text
 ~/.codex/skills/knowledge-vault
 ```
 
-コピー後、Codexを再起動するとSkillが検出されます。
+Claude Codeの場合:
+
+```text
+~/.claude/skills/knowledge-vault
+```
+
+コピー後、利用中のCodex / Claude Codeを再起動するとSkillが検出されます。
 
 ## 使い方
 
@@ -32,6 +38,31 @@ $knowledge-vault を使って、BtoB向けP-MAXの運用ルールをまとめて
 $knowledge-vault を使って、Meta広告のクリエイティブ差し替えルールを探して
 $knowledge-vault を使って、Meta広告のCAPIとオフラインCVの推奨事項を比較して
 ```
+
+## Claude Codeで使う場合
+
+Claude Codeでは `description` に基づいて自動的に読み込まれます。明示して使う場合は、次のように依頼します。
+
+```text
+/knowledge-vault BtoB向けP-MAXの運用ルールをまとめて
+/knowledge-vault Meta広告のクリエイティブ差し替えルールを探して
+```
+
+検索スクリプトを直接実行する場合は、Claude Codeを起動しているシェルでNode.jsが使える必要があります。
+
+## Claudeデスクトップアプリ / Claude.aiで使う場合
+
+ClaudeデスクトップアプリまたはClaude.aiでも、同じSkillフォルダ構成をCustom Skillsとして使えます。
+
+利用する場合は、`knowledge-vault` フォルダをZIP化し、Claudeの `Customize > Skills` からアップロードしてください。Code execution and file creationを有効にし、アップロード後にSkillをオンにします。
+
+```text
+knowledge-vault.zip
+```
+
+Claudeデスクトップアプリ/Claude.aiでは、Claude Codeのようにローカルの `~/.claude/skills` へ配置する方式ではありません。アップロードしたZIP内の `data/knowledge.jsonl` が参照対象になるため、ローカルDBを更新した場合は、最新状態のフォルダを再度ZIP化してアップロードしてください。
+
+Notion上の最新ナレッジを直接参照したい場合は、Claude側でNotion連携を有効にしたうえで、このSkillを「分類・要約・参照方針」として使う運用が向いています。
 
 ## DB
 
