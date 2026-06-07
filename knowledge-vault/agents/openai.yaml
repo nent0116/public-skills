@@ -1,0 +1,4 @@
+interface:
+  display_name: "Knowledge Vault"
+  short_description: "Search Notion-synced stored know-how."
+  default_prompt: "Use $knowledge-vault to find the Notion-synced stored know-how relevant to my question and summarize the practical guidance."

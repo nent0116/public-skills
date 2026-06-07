@@ -1,0 +1,4 @@
+interface:
+  display_name: "Knowledge Capture"
+  short_description: "Capture know-how into the Notion-synced vault."
+  default_prompt: "Use $knowledge-capture to add this know-how to the Notion-synced Knowledge Vault and sync it."
