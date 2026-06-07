@@ -41,6 +41,7 @@ Claude側でCode execution and file creationが有効になっている必要が
 ## 使い方のイメージ
 
 このリポジトリのSkillは、調査・保存・参照を分けて使う想定です。
+同梱している `knowledge-vault/data/knowledge.jsonl` は公開用サンプルデータです。実運用のノウハウは `knowledge-capture` で追加してください。
 
 ### 1. Xでノウハウを調査する
 

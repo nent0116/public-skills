@@ -73,6 +73,7 @@ data/knowledge.jsonl
 ```
 
 1行1レコードのJSONLです。
+このリポジトリに同梱しているDBは公開用サンプルデータです。実運用では `knowledge-capture` で自分のノウハウを追加・更新してください。
 
 ## Notion同期
 

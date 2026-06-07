@@ -14,6 +14,8 @@
 ../knowledge-vault/data/knowledge.jsonl
 ```
 
+このリポジトリに同梱している初期DBは公開用サンプルデータです。実運用のノウハウはこのDBへ追加して使います。
+
 参照だけしたい場合は `knowledge-vault` を使ってください。
 
 ## インストール
