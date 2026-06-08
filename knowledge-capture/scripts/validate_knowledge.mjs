@@ -17,17 +17,6 @@ const allowed = {
   source_type: new Set(["x_post", "official", "synthesis", "article", "internal"]),
 };
 
-const allowedClassifications = new Set([
-  "広告|Google広告|P-MAX",
-  "広告|Meta|クリエイティブ",
-  "広告|Meta|キャンペーン設計",
-  "広告|Meta|広告セット設計",
-  "広告|Meta|CAPI",
-  "広告|Meta|オフラインCV",
-  "広告|Meta|Advantage+",
-  "広告|Meta|リターゲティング",
-]);
-
 const requiredFields = [
   "id",
   "title",
@@ -70,8 +59,6 @@ export function validateRecord(record, line, seenIds = new Set()) {
   }
   if (seenIds.has(record.id)) errors.push(`line ${line}: duplicate id ${record.id}`);
   seenIds.add(record.id);
-  const classification = `${record.domain}|${record.category}|${record.topic}`;
-  if (!allowedClassifications.has(classification)) errors.push(`line ${line}: undefined classification ${classification}`);
   for (const [field, values] of Object.entries(allowed)) {
     if (record[field] && !values.has(record[field])) errors.push(`line ${line}: invalid ${field} ${record[field]}`);
   }

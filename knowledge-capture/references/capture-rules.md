@@ -8,7 +8,11 @@ The local JSONL database in `knowledge-vault/data/knowledge.jsonl` is the source
 
 Use `domain > category > topic`.
 
-Current valid classifications:
+Classifications are open-ended. Use the closest existing classification when it
+accurately describes the record, but create a new `domain > category > topic`
+combination when the knowledge does not naturally fit existing categories.
+
+Current common classifications:
 
 - `広告 > Google広告 > P-MAX`
 - `広告 > Meta > クリエイティブ`
@@ -18,6 +22,19 @@ Current valid classifications:
 - `広告 > Meta > オフラインCV`
 - `広告 > Meta > Advantage+`
 - `広告 > Meta > リターゲティング`
+
+Examples of additional valid classifications:
+
+- `広告 > Google広告 > 検索広告`
+- `広告 > Google広告 > 自動入札`
+- `広告 > Google広告 > ポリシー対応`
+- `広告 > Yahoo広告 > アカウント運用`
+- `広告 > PPCアフィリエイト > キーワードリサーチ`
+- `広告 > PPCアフィリエイト > LP改善`
+- `広告 > PPCアフィリエイト > 広告文`
+- `広告 > PPCアフィリエイト > テスト出稿`
+- `広告 > PPCアフィリエイト > メンテナンス`
+- `広告 > PPCアフィリエイト > 案件選定`
 
 Do not classify BtoB as a topic when the platform/topic is clear. For example:
 
@@ -72,6 +89,20 @@ Use stable lowercase IDs:
 
 IDs must never be reused.
 
+When creating a new classification, choose a stable lowercase ID prefix that
+matches the category/topic, for example:
+
+- `google-search-###`
+- `google-automation-###`
+- `google-policy-###`
+- `yahoo-account-###`
+- `ppc-keyword-###`
+- `ppc-lp-###`
+- `ppc-copy-###`
+- `ppc-test-###`
+- `ppc-maintenance-###`
+- `ppc-offer-###`
+
 ## Required Fields
 
 Every record must include:
@@ -94,4 +125,3 @@ Every record must include:
 - `related_source_note`
 - `created_at`
 - `updated_at`
-
