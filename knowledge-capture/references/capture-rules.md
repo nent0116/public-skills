@@ -2,19 +2,22 @@
 
 ## Source of Truth
 
-The local JSONL database in `knowledge-vault/data/knowledge.jsonl` is the source of truth. Notion is a synchronized view, not the authoritative database.
+The Notion Knowledge Vault database is the source of truth.
+
+The local JSONL file in `knowledge-vault/data/knowledge.jsonl` is only a cache. Use it for fallback, validation, or migration, but do not consider a record saved until the Notion upsert succeeds.
 
 ## Classification
 
 Use `domain > category > topic`.
 
-Classifications are open-ended. Use the closest existing classification when it
-accurately describes the record, but create a new `domain > category > topic`
-combination when the knowledge does not naturally fit existing categories.
+Classifications are open-ended. Use the closest existing classification when it accurately describes the record, but create a new `domain > category > topic` combination when the knowledge does not naturally fit existing categories.
 
-Current common classifications:
+Common classifications:
 
 - `広告 > Google広告 > P-MAX`
+- `広告 > Google広告 > 検索広告`
+- `広告 > Google広告 > 自動入札`
+- `広告 > Google広告 > 計測`
 - `広告 > Meta > クリエイティブ`
 - `広告 > Meta > キャンペーン設計`
 - `広告 > Meta > 広告セット設計`
@@ -22,24 +25,21 @@ Current common classifications:
 - `広告 > Meta > オフラインCV`
 - `広告 > Meta > Advantage+`
 - `広告 > Meta > リターゲティング`
+- `広告 > Yahoo広告 > 検索広告`
+- `広告 > Yahoo広告 > ディスプレイ広告`
+- `広告 > LINE広告 > 計測`
+- `広告 > TikTok広告 > クリエイティブ`
+- `広告 > 運用型広告横断 > 動的広告`
 
-Examples of additional valid classifications:
+Do not classify BtoB as a topic when the platform/topic is clear.
 
-- `広告 > Google広告 > 検索広告`
-- `広告 > Google広告 > 自動入札`
-- `広告 > Google広告 > ポリシー対応`
-- `広告 > Yahoo広告 > アカウント運用`
-- `広告 > PPCアフィリエイト > キーワードリサーチ`
-- `広告 > PPCアフィリエイト > LP改善`
-- `広告 > PPCアフィリエイト > 広告文`
-- `広告 > PPCアフィリエイト > テスト出稿`
-- `広告 > PPCアフィリエイト > メンテナンス`
-- `広告 > PPCアフィリエイト > 案件選定`
+Correct:
 
-Do not classify BtoB as a topic when the platform/topic is clear. For example:
+- `広告 > Google広告 > P-MAX`, `audience: btob`
 
-- Correct: `広告 > Google広告 > P-MAX`, `audience: btob`
-- Incorrect: `広告 > Google広告 > BtoB P-MAX`
+Incorrect:
+
+- `広告 > Google広告 > BtoB P-MAX`
 
 ## Record Granularity
 
@@ -68,13 +68,12 @@ Too narrow:
 
 ## Duplicate Handling
 
-Before adding a record:
+Before adding or updating a record:
 
-1. Search by title keywords.
-2. Search by classification and use case.
-3. Search by source URL.
-
-If an existing record has the same operational recommendation, update that record instead of adding a duplicate.
+1. Search Notion by title keywords.
+2. Search Notion by classification and use case.
+3. Search Notion by source URL.
+4. If an existing record has the same operational recommendation, update that `Knowledge ID` instead of adding a duplicate.
 
 ## IDs
 
@@ -86,22 +85,15 @@ Use stable lowercase IDs:
 - `meta-campaign-###`
 - `meta-measurement-###`
 - `meta-offline-cv-###`
-
-IDs must never be reused.
-
-When creating a new classification, choose a stable lowercase ID prefix that
-matches the category/topic, for example:
-
 - `google-search-###`
 - `google-automation-###`
 - `google-policy-###`
 - `yahoo-account-###`
-- `ppc-keyword-###`
-- `ppc-lp-###`
-- `ppc-copy-###`
-- `ppc-test-###`
-- `ppc-maintenance-###`
-- `ppc-offer-###`
+- `line-measurement-###`
+- `tiktok-creative-###`
+- `cross-dynamic-###`
+
+IDs must never be reused for a different idea. Updating the same idea should keep the same ID.
 
 ## Required Fields
 

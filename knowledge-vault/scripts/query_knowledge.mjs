@@ -2,6 +2,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  notionConfigured,
+  queryAllRecords,
+} from "./notion_api.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const skillRoot = path.resolve(__dirname, "..");
@@ -24,10 +28,8 @@ function parseArgs(argv) {
   return args;
 }
 
-function readDb() {
-  if (!fs.existsSync(dbPath)) {
-    throw new Error(`knowledge DB not found: ${dbPath}`);
-  }
+function readLocalCache() {
+  if (!fs.existsSync(dbPath)) throw new Error(`local knowledge cache not found: ${dbPath}`);
   const lines = fs.readFileSync(dbPath, "utf8").split(/\r?\n/).filter(Boolean);
   return lines.map((line, index) => {
     try {
@@ -36,6 +38,21 @@ function readDb() {
       throw new Error(`invalid JSONL at line ${index + 1}: ${error.message}`);
     }
   });
+}
+
+function notionEnvConfigured() {
+  return Boolean(process.env.NOTION_TOKEN && process.env.NOTION_DATABASE_ID);
+}
+
+async function readRecords(args) {
+  if (!args.local && notionConfigured()) {
+    const { records } = await queryAllRecords(process.env.NOTION_DATABASE_ID);
+    return { records, source: "Notion" };
+  }
+  if (!args.local && !notionEnvConfigured()) {
+    console.error("Warning: NOTION_TOKEN or NOTION_DATABASE_ID is missing; reading stale local cache instead of the Notion source of truth.");
+  }
+  return { records: readLocalCache(), source: "local-cache" };
 }
 
 function norm(value) {
@@ -92,11 +109,13 @@ function matches(record, args) {
     && tagContains(record.use_case_tags, args["use-case"]);
 }
 
-function render(records) {
+function render(records, source) {
   if (records.length === 0) {
-    console.log("No matching knowledge records found.");
+    console.log(`No matching knowledge records found in ${source}.`);
     return;
   }
+  console.log(`Search source: ${source}`);
+  console.log("");
   for (const record of records) {
     console.log(`## ${record.title}`);
     console.log("");
@@ -125,7 +144,8 @@ function render(records) {
 
 const args = parseArgs(process.argv.slice(2));
 const limit = Number.parseInt(args.limit ?? "10", 10);
-const records = readDb()
+const { records, source } = await readRecords(args);
+const results = records
   .filter((record) => matches(record, args))
   .map((record) => ({ record, relevance: score(record, args.q) }))
   .filter((item) => !args.q || item.relevance > 0)
@@ -133,4 +153,4 @@ const records = readDb()
   .slice(0, Number.isFinite(limit) ? limit : 10)
   .map((item) => item.record);
 
-render(records);
+render(results, source);
