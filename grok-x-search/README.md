@@ -40,15 +40,15 @@ Claude Codeでは `description` に基づいて自動的に読み込まれます
 
 ## Claudeデスクトップアプリ / Claude.aiで使う場合
 
-ClaudeデスクトップアプリまたはClaude.aiでも、同じSkillフォルダ構成をCustom Skillsとして使えます。
+ClaudeデスクトップアプリまたはClaude.aiでも、同じSkillフォルダ構成をカスタムSkillとして使えます。
 
-利用する場合は、`grok-x-search` フォルダをZIP化し、Claudeの `Customize > Skills` からアップロードしてください。Code execution and file creationを有効にし、アップロード後にSkillをオンにします。
+利用する場合は、`grok-x-search` フォルダをZIP化し、Claudeの `Customize > Skills` からアップロードしてください。Claude側で「コード実行とファイル作成」を有効にし、アップロード後にSkillをオンにします。
 
 ```text
 grok-x-search.zip
 ```
 
-Claudeデスクトップアプリ/Claude.aiでは、Claude Codeのようにローカルの `~/.claude/skills` へ配置する方式ではありません。また、ローカルOSの環境変数 `XAI_API_KEY` がそのまま見えるとは限りません。APIキーをZIPやREADMEに含めず、Claude側で利用できる安全なsecret設定がない場合は、API実行を伴う調査はCodexまたはClaude Codeで使うのが安全です。
+Claudeデスクトップアプリ/Claude.aiでは、Claude Codeのようにローカルの `~/.claude/skills` へ配置する方式ではありません。また、ローカルOSの環境変数 `XAI_API_KEY` がそのまま見えるとは限りません。APIキーをZIPやREADMEに含めず、Claude側で利用できる安全なシークレット設定がない場合は、API実行を伴う調査はCodexまたはClaude Codeで使うのが安全です。
 
 ```text
 Xで「新製品A」の評判を調べて。肯定・否定・中立に分けて、代表的な投稿URLも付けて
@@ -94,13 +94,13 @@ https://console.x.ai/
 PowerShell で、キーを画面に表示せず入力して保存する例です。
 
 ```powershell
-$key = Read-Host "Enter XAI_API_KEY" -AsSecureString
+$key = Read-Host "XAI_API_KEYを入力してください" -AsSecureString
 $bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($key)
 try {
   $plain = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($bstr)
   [Environment]::SetEnvironmentVariable("XAI_API_KEY", $plain, "User")
   $env:XAI_API_KEY = $plain
-  Write-Host "XAI_API_KEY saved for current Windows user."
+  Write-Host "現在のWindowsユーザーにXAI_API_KEYを保存しました。"
 } finally {
   [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($bstr)
 }
@@ -156,7 +156,7 @@ source ~/.bashrc
 
 ## 注意点
 
-- `grok-x-search` は xAI API の `x_search` を使う設計です。X Developer API の Bearer Token では動きません。
+- `grok-x-search` は xAI API の `x_search` を使う設計です。X Developer API のBearerトークンでは動きません。
 - `x_search` は自然言語調査に向いていますが、X API の完全な全件取得や厳密な統計の代替ではありません。
 - API 利用には xAI 側の従量課金が発生します。
 - 投稿は削除、非公開化、表示制限により再現できない場合があります。
