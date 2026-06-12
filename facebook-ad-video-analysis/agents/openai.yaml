@@ -1,0 +1,4 @@
+interface:
+  display_name: "Facebook Ad Video Analysis"
+  short_description: "Analyze Meta Ads Library video ads from a URL."
+  default_prompt: "Use $facebook-ad-video-analysis to analyze this Facebook Ads Library video ad in detail, including the video flow, ad copy, CTA, narration transcript, and creative strategy."
